@@ -1,0 +1,15 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "functions": {
+    "src/app/api/seed/route.ts": {
+      "maxDuration": 10
+    },
+    "src/app/api/stream/route.ts": {
+      "maxDuration": 10
+    },
+    "src/app/api/auth/register/route.ts": {
+      "maxDuration": 15
+    }
+  }
+}

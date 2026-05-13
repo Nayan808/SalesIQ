@@ -1,0 +1,9 @@
+[
+  {
+    "id": "admin-001",
+    "name": "Admin",
+    "email": "admin@salesiq.com",
+    "password": "$2a$12$EiNGw23FUHAb2m9TW4dm4.KZdu63BCqb22UJ9X.7dtN.E6dq5/RHe",
+    "createdAt": "2025-01-01T00:00:00.000Z"
+  }
+]

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SalesIQ — Project Brief</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    color: #1e1e2e;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 12mm 14mm;
+    font-size: 9pt;
+    line-height: 1.45;
+  }
+
+  /* ── Header ─────────────────────────────────────── */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #4f46e5;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .logo-row { display: flex; align-items: center; gap: 10px; }
+  .logo-box {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-box svg { width: 20px; height: 20px; }
+  .brand-name { font-size: 22pt; font-weight: 800; color: #4f46e5; letter-spacing: -0.5px; }
+  .brand-tag  { font-size: 8pt; color: #6b7280; margin-top: 1px; }
+  .header-right { text-align: right; }
+  .badge {
+    display: inline-block;
+    background: #ede9fe;
+    color: #5b21b6;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 7.5pt;
+    font-weight: 600;
+  }
+  .date { font-size: 7.5pt; color: #9ca3af; margin-top: 3px; }
+
+  /* ── Section titles ─────────────────────────────── */
+  .section-title {
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #4f46e5;
+    border-left: 3px solid #4f46e5;
+    padding-left: 7px;
+    margin-bottom: 8px;
+  }
+
+  /* ── Overview ───────────────────────────────────── */
+  .overview {
+    background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .overview p { font-size: 9.5pt; color: #374151; line-height: 1.55; }
+  .overview strong { color: #4f46e5; }
+
+  /* ── Two-column layout ──────────────────────────── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+
+  /* ── Cards ──────────────────────────────────────── */
+  .card {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .card-title { font-size: 8pt; font-weight: 700; color: #111827; margin-bottom: 6px; }
+
+  /* ── Feature list ───────────────────────────────── */
+  .feature-list { list-style: none; }
+  .feature-list li {
+    display: flex; align-items: flex-start; gap: 6px;
+    font-size: 8.5pt; color: #374151;
+    padding: 2.5px 0;
+  }
+  .feature-list li::before {
+    content: "✦";
+    color: #4f46e5;
+    font-size: 7pt;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  /* ── Tech stack chips ───────────────────────────── */
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .chip {
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 7.5pt;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .chip-blue   { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+  .chip-purple { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+  .chip-green  { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+  .chip-orange { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+  .chip-gray   { background: #f9fafb; color: #374151; border-color: #d1d5db; }
+
+  /* ── Architecture flow ──────────────────────────── */
+  .arch-flow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    gap: 4px;
+  }
+  .arch-node {
+    text-align: center;
+    flex: 1;
+  }
+  .arch-box {
+    background: #4f46e5;
+    color: white;
+    border-radius: 6px;
+    padding: 5px 6px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+  .arch-box.green  { background: #059669; }
+  .arch-box.purple { background: #7c3aed; }
+  .arch-box.orange { background: #d97706; }
+  .arch-box.slate  { background: #475569; }
+  .arch-sub { font-size: 6.5pt; color: #6b7280; line-height: 1.3; }
+  .arch-arrow { color: #9ca3af; font-size: 14pt; flex-shrink: 0; }
+
+  /* ── Dashboard columns ──────────────────────────── */
+  .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .dash-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    padding: 8px 10px;
+  }
+  .dash-card-title {
+    font-size: 7.5pt; font-weight: 700; color: #4f46e5;
+    margin-bottom: 4px; display: flex; align-items: center; gap: 5px;
+  }
+  .dash-card-title .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dash-card ul { list-style: none; }
+  .dash-card ul li { font-size: 7.5pt; color: #4b5563; padding: 1.5px 0; padding-left: 12px; position: relative; }
+  .dash-card ul li::before { content: "–"; position: absolute; left: 2px; color: #9ca3af; }
+
+  /* ── Security section ───────────────────────────── */
+  .security-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .sec-item {
+    text-align: center;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 7px;
+    padding: 7px 6px;
+  }
+  .sec-icon { font-size: 14pt; margin-bottom: 3px; }
+  .sec-label { font-size: 7.5pt; font-weight: 700; color: #166534; }
+  .sec-desc  { font-size: 6.5pt; color: #4b5563; margin-top: 2px; line-height: 1.3; }
+
+  /* ── Quick start ────────────────────────────────── */
+  .quickstart { background: #1e1e2e; border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; }
+  .quickstart-title { color: #a5b4fc; font-size: 7.5pt; font-weight: 700; margin-bottom: 6px; }
+  .cmd-row { display: flex; gap: 12px; }
+  .cmd-block { flex: 1; }
+  .cmd-label { color: #6b7280; font-size: 6.5pt; margin-bottom: 3px; }
+  .cmd { font-family: 'Consolas', 'Courier New', monospace; color: #c3e88d; font-size: 7pt; line-height: 1.7; }
+  .cmd .comment { color: #546e7a; }
+  .cmd .dollar  { color: #89ddff; }
+
+  /* ── Footer ─────────────────────────────────────── */
+  .footer {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left { font-size: 7pt; color: #9ca3af; }
+  .footer-right { font-size: 7pt; color: #9ca3af; }
+
+  /* ── KPI strip ──────────────────────────────────── */
+  .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .kpi {
+    background: linear-gradient(135deg, #f8faff, #f0f4ff);
+    border: 1px solid #c7d2fe;
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .kpi-val  { font-size: 13pt; font-weight: 800; color: #4f46e5; }
+  .kpi-label{ font-size: 6.5pt; color: #6b7280; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────────────────────────────────────── -->
+<div class="header">
+  <div class="logo-row">
+    <div class="logo-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+        <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">SalesIQ</div>
+      <div class="brand-tag">Real-time Sales &amp; Inventory Analytics Platform</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="badge">India Edition</span>
+    <div class="date">Project Brief · 2025</div>
+  </div>
+</div>
+
+<!-- ── OVERVIEW ───────────────────────────────────────────────────────────── -->
+<div class="overview">
+  <p>
+    <strong>SalesIQ</strong> is a full-stack, enterprise-grade web application that streams live retail
+    transaction data every 2 seconds and visualises it across two interactive dashboards.
+    It features <strong>secure JWT authentication</strong>, a <strong>WebSocket data pipeline</strong>
+    that simulates real Indian e-commerce orders (800+ rows, looping), <strong>ML-powered sales
+    forecasting</strong> via linear regression, and a rich analytics suite covering regional
+    performance, customer segmentation, discount impact, and city-level revenue — all updating
+    in real time without a page reload.
+  </p>
+</div>
+
+<!-- ── HIGHLIGHT STATS ────────────────────────────────────────────────────── -->
+<div class="kpi-strip">
+  <div class="kpi"><div class="kpi-val">2</div><div class="kpi-label">Live Dashboards</div></div>
+  <div class="kpi"><div class="kpi-val">800+</div><div class="kpi-label">Simulated Orders</div></div>
+  <div class="kpi"><div class="kpi-val">2s</div><div class="kpi-label">Stream Interval</div></div>
+  <div class="kpi"><div class="kpi-val">15+</div><div class="kpi-label">Chart Components</div></div>
+</div>
+
+<!-- ── ARCHITECTURE ───────────────────────────────────────────────────────── -->
+<p class="section-title">System Architecture</p>
+<div class="arch-flow">
+  <div class="arch-node">
+    <div class="arch-box slate">Kaggle / Generator</div>
+    <div class="arch-sub">800-row Indian<br/>e-commerce dataset</div>
+  </div>
+  <div class="arch-arrow">→</div>
+  <div class="arch-node">
+    <div class="arch-box orange">Node.js :3001</div>
+    <div class="arch-sub">WebSocket server<br/>Socket.io producer</div>
+  </div>
+  <div class="arch-arrow">→</div>
+  <div class="arch-node">
+    <div class="arch-box purple">SocketProvider</div>
+    <div class="arch-sub">React Context<br/>shared stream state</div>
+  </div>
+  <div class="arch-arrow">→</div>
+  <div class="arch-node">
+    <div class="arch-box">Dashboard 1</div>
+    <div class="arch-sub">Overview<br/>KPIs · Charts · Map</div>
+  </div>
+  <div class="arch-arrow">+</div>
+  <div class="arch-node">
+    <div class="arch-box green">Dashboard 2</div>
+    <div class="arch-sub">Deep Insights<br/>Margin · Cities · Radar</div>
+  </div>
+</div>
+
+<!-- ── DASHBOARDS ─────────────────────────────────────────────────────────── -->
+<p class="section-title">Dashboard Breakdown</p>
+<div class="dash-grid">
+
+  <div class="dash-card">
+    <div class="dash-card-title"><span class="dot" style="background:#4f46e5"></span>Dashboard 1 — Overview</div>
+    <ul>
+      <li>4 live KPI cards: Revenue, Orders, Profit, Avg Order Value</li>
+      <li>Sales &amp; Profit area chart (last 30 streaming days)</li>
+      <li>Customer segmentation pie: VIP / Regular / Occasional</li>
+      <li>India regional heatmap (5 zones, glows on each sale)</li>
+      <li>Linear regression forecast — next 5 days</li>
+      <li>Live ticker showing every incoming order in real time</li>
+      <li>Category revenue horizontal bar chart</li>
+      <li>Top 7 products ranked by cumulative revenue</li>
+    </ul>
+  </div>
+
+  <div class="dash-card">
+    <div class="dash-card-title"><span class="dot" style="background:#059669"></span>Dashboard 2 — Deep Insights</div>
+    <ul>
+      <li>4 analytical KPIs: Units Sold, Unique Customers, Margin %, Avg Discount</li>
+      <li>Revenue vs Profit grouped bar chart per category</li>
+      <li>Segment radar chart: Individual / Business / Enterprise</li>
+      <li>Top 8 cities by revenue — horizontal bar chart</li>
+      <li>Discount impact analysis: No / Low / Mid / High tiers vs avg profit</li>
+      <li>One-click switch between dashboards via tab nav in header</li>
+      <li>Single shared WebSocket — no duplicate connections on tab switch</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ── TECH STACK ──────────────────────────────────────────────────────────── -->
+<p class="section-title">Technology Stack</p>
+<div class="two-col" style="margin-bottom:12px">
+  <div class="card">
+    <div class="card-title">Frontend</div>
+    <div class="chips">
+      <span class="chip chip-blue">Next.js 14 App Router</span>
+      <span class="chip chip-blue">TypeScript</span>
+      <span class="chip chip-purple">Tailwind CSS</span>
+      <span class="chip chip-purple">Shadcn/UI</span>
+      <span class="chip chip-orange">Recharts</span>
+      <span class="chip chip-green">react-simple-maps</span>
+      <span class="chip chip-gray">react-hook-form</span>
+      <span class="chip chip-gray">Zod</span>
+      <span class="chip chip-gray">Sonner toasts</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Backend &amp; Data</div>
+    <div class="chips">
+      <span class="chip chip-green">Node.js Express</span>
+      <span class="chip chip-green">Socket.io</span>
+      <span class="chip chip-orange">NextAuth.js v4</span>
+      <span class="chip chip-orange">bcryptjs (12-round)</span>
+      <span class="chip chip-blue">JSON file user store</span>
+      <span class="chip chip-blue">simple-statistics</span>
+      <span class="chip chip-gray">csv-parser</span>
+      <span class="chip chip-gray">lucide-react</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECURITY ────────────────────────────────────────────────────────────── -->
+<p class="section-title">Security Highlights</p>
+<div class="security-grid">
+  <div class="sec-item">
+    <div class="sec-icon">🔐</div>
+    <div class="sec-label">Password Hashing</div>
+    <div class="sec-desc">bcrypt with 12-round salt. Plain text never stored.</div>
+  </div>
+  <div class="sec-item">
+    <div class="sec-icon">🛡️</div>
+    <div class="sec-label">Route Guard</div>
+    <div class="sec-desc">middleware.ts blocks all /dashboard/** without a valid JWT.</div>
+  </div>
+  <div class="sec-item">
+    <div class="sec-icon">✅</div>
+    <div class="sec-label">Input Validation</div>
+    <div class="sec-desc">Zod schemas on both client and server API routes.</div>
+  </div>
+  <div class="sec-item">
+    <div class="sec-icon">🔑</div>
+    <div class="sec-label">JWT Sessions</div>
+    <div class="sec-desc">NextAuth.js strategy: "jwt" — stateless, signed sessions.</div>
+  </div>
+</div>
+
+<!-- ── QUICK START ─────────────────────────────────────────────────────────── -->
+<div class="quickstart">
+  <div class="quickstart-title">⚡  Quick Start</div>
+  <div class="cmd-row">
+    <div class="cmd-block">
+      <div class="cmd-label">1 · Setup</div>
+      <div class="cmd">
+        <span class="dollar">$</span> cp .env.example .env.local<br/>
+        <span class="comment"># Set NEXTAUTH_SECRET in .env.local</span><br/>
+        <span class="dollar">$</span> npm install<br/>
+        <span class="dollar">$</span> cd server &amp;&amp; npm install
+      </div>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-label">2 · Run (two terminals)</div>
+      <div class="cmd">
+        <span class="comment"># Terminal 1</span><br/>
+        <span class="dollar">$</span> npm run dev<br/>
+        <span class="comment"># Terminal 2</span><br/>
+        <span class="dollar">$</span> npm run stream
+      </div>
+    </div>
+    <div class="cmd-block">
+      <div class="cmd-label">3 · Login credentials</div>
+      <div class="cmd">
+        <span class="comment"># Open http://localhost:3000</span><br/>
+        Email: <span style="color:#f9a8d4">admin@salesiq.com</span><br/>
+        Pass:  <span style="color:#f9a8d4">Admin@1234</span><br/>
+        <span class="comment"># Or register a new account</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────────────── -->
+<div class="footer">
+  <div class="footer-left">SalesIQ · Full-Stack Enterprise Analytics Platform · Built with Next.js 14 + Node.js + Socket.io</div>
+  <div class="footer-right">Runs on localhost:3000 &nbsp;|&nbsp; Stream on localhost:3001</div>
+</div>
+
+</body>
+</html>

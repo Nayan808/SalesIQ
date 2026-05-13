@@ -1,0 +1,22 @@
+# dependencies
+node_modules
+server/node_modules
+
+# Next.js
+.next
+out
+
+# env
+.env
+.env.local
+.env.*.local
+
+# data
+data/*.csv
+# data/users.json must NOT be ignored — Vercel reads it for seeded admin account
+
+# misc
+.DS_Store
+*.log
+.vscode
+.vercel
